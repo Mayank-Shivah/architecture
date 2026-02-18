@@ -1,9 +1,10 @@
 import React from "react";
-import Slider from "react-slick";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "./house-slider.scss";
-
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export default function HouseSlider() {
   const houses = [
@@ -54,49 +55,43 @@ export default function HouseSlider() {
     },
   ];
 
-const settings = {
-  dots: true,
-  arrows: false,
-  infinite: true,
-  speed: 600,
-  slidesToShow: 4,
-  slidesToScroll: 1,
-
-  // ✅ AUTOPLAY SETTINGS
-  autoplay: true,
-  autoplaySpeed: 3000,   // 3 seconds
-  pauseOnHover: true,
-  pauseOnFocus: true,
-
-  swipe: true,
-  draggable: true,
-  touchMove: true,
-
-  responsive: [
-    {
-      breakpoint: 1200,
-      settings: { slidesToShow: 3 },
-    },
-    {
-      breakpoint: 768,
-      settings: { slidesToShow: 2 },
-    },
-    {
-      breakpoint: 480,
-      settings: { slidesToShow: 1 },
-    },
-  ],
-};
-
   return (
     <section className="house-slider-section">
       <div className="container">
         <div className="slider-wrapper">
-
-          {/* ✅ Replace your custom track with Slider */}
-          <Slider {...settings}>
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            slidesPerView={4}
+            spaceBetween={20}
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            loop={true}
+            breakpoints={{
+              0: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              480: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              768: {
+                slidesPerView: 3,
+                spaceBetween: 16,
+              },
+              1200: {
+                slidesPerView: 3,
+                spaceBetween: 18,
+              },
+              1400: {
+                slidesPerView: 4,
+                spaceBetween: 20,
+              },
+            }}
+            className="house-swiper"
+          >
             {houses.map((house) => (
-              <div key={house.id}>
+              <SwiperSlide key={house.id}>
                 <div className="house-card">
                   <div className="card-image">
                     <img src={house.image} alt={house.title} />
@@ -127,10 +122,9 @@ const settings = {
                     </button>
                   </div>
                 </div>
-              </div>
+              </SwiperSlide>
             ))}
-          </Slider>
-
+          </Swiper>
         </div>
       </div>
     </section>

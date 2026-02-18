@@ -59,7 +59,7 @@ export default function Explore() {
 
 
                 {/* Stats Row */}
-                <div className="row g-0" style={{ justifyContent: 'space-evenly' }}>
+                <div className="row g-0" style={{ justifyContent: 'space-between' }}>
 
                     {/* Projects Done */}
                     <div className="col-lg-2 col-md-4 col-4">

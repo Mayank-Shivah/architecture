@@ -1,8 +1,10 @@
 import React from "react";
-import Slider from "react-slick";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "./category-slider.scss";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export default function CategorySlider() {
   const categories = [
@@ -50,44 +52,12 @@ export default function CategorySlider() {
     },
   ];
 
-  const settings = {
-    dots: true,
-    arrows: false,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    speed: 500,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    swipeToSlide: true,
-    cssEase: "ease-in-out",
-
-    responsive: [
-      {
-        breakpoint: 1200,
-        settings: { slidesToShow: 4 }
-      },
-      {
-        breakpoint: 992,
-        settings: { slidesToShow: 3 }
-      },
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 2 }
-      },
-      {
-        breakpoint: 576,
-        settings: { slidesToShow: 1 }
-      }
-    ]
-  };
-
   return (
     <section className="category-slider-section">
       <div className="container">
         <div className="title-wrapper">
           <div className="line"></div>
-          <h2>Browse by Category</h2>
+          <h2>Browse by Categorys</h2>
           <div className="line"></div>
         </div>
 
@@ -96,9 +66,43 @@ export default function CategorySlider() {
         </p>
 
         <div className="slider-wrapper">
-          <Slider {...settings}>
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            slidesPerView={5}
+            spaceBetween={20}
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            loop={true}
+            breakpoints={{
+              0: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              576: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 16,
+              },
+              992: {
+                slidesPerView: 3,
+                spaceBetween: 18,
+              },
+              1200: {
+                slidesPerView: 4,
+                spaceBetween: 20,
+              },
+              1400: {
+                slidesPerView: 5,
+                spaceBetween: 20,
+              },
+            }}
+            className="category-swiper"
+          >
             {categories.map((category) => (
-              <div key={category.id}>
+              <SwiperSlide key={category.id}>
                 <div className="category-card">
                   <div
                     className="icon-wrapper"
@@ -113,9 +117,9 @@ export default function CategorySlider() {
                   <h3 className="category-title">{category.title}</h3>
                   <p className="category-count">{category.count}</p>
                 </div>
-              </div>
+              </SwiperSlide>
             ))}
-          </Slider>
+          </Swiper>
         </div>
       </div>
     </section>
