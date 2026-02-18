@@ -201,10 +201,7 @@
     .services-section {
         padding: 40px 0;
 
-        .services-wrapper {
-            padding: 24px 16px;
-            border-radius: 14px;
-        }
+      
 
         .services-main-title {
             font-size: 18px;
@@ -239,4 +236,7 @@
 
 .services-add-section {
     padding: 27px;
+    @media screen and (max-width:768px) {
+        padding: 0px 20px;
+    }
 }

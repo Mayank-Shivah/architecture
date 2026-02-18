@@ -380,7 +380,7 @@
 
         .row {
             flex-direction: column;
-            gap: 60px;
+            gap: 20px;
         }
 
         .col-lg-5,
@@ -391,6 +391,7 @@
 
         .title-wrapper h2 {
             font-size: 36px;
+            text-align: start;
         }
 
         .portfolio-slider {
@@ -413,12 +414,14 @@
 
         .feature-item {
             margin-bottom: 5px;
+            display: block;
         }
 
         .feature-icon {
             width: 45px;
             height: 45px;
             padding: 10px;
+            margin-bottom: 10px;
         }
 
         .portfolio-slider {

@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
 .house-slider-section {
-
     background: #fff;
     overflow: hidden;
 
@@ -64,7 +63,7 @@
         overflow: hidden;
         box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
         transition: all 0.4s ease;
-
+margin-top: 20px;
         &:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
@@ -244,7 +243,7 @@
 
 @media (max-width: 768px) {
     .house-slider-section {
-        padding: 50px 0;
+        padding: 0px 0;
 
         .house-card {
             flex: 0 0 calc(50% - 10px);

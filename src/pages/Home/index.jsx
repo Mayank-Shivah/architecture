@@ -21,7 +21,7 @@ export default function Home() {
       <HouseSlider/>
       <CategorySlider/>
          <Explore/>
-      {/* <WhyChoose/> */}
+      <WhyChoose/> 
       <AdSection/>
       <BlogSection/>
       <ReviewSlider/>

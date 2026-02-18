@@ -34,7 +34,7 @@ export default function BlogSection() {
         <section className="blog-section">
             <div className="container">
                 {/* Section Header */}
-                <div className="row mb-5  justify-content-between">
+                <div className="row mb-0 md-lg-5  justify-content-between">
                     <div className="col-lg-8">
                         <div className="title-wrapper d-block mb-1 ">
                             <h2 >Our latest Blogs</h2>

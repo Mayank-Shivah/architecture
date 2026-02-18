@@ -34,9 +34,9 @@ export default function Explore() {
                 if (entry.isIntersecting && !hasAnimated) {
                     setHasAnimated(true);
                     setTimeout(() => animateCount('projects', 1250, 2000), 0);
-                    setTimeout(() => animateCount('year',     2008, 2000), 150);
-                    setTimeout(() => animateCount('cities',   3000, 2000), 300);
-                    setTimeout(() => animateCount('clients',  8000, 2000), 450);
+                    setTimeout(() => animateCount('year', 2008, 2000), 150);
+                    setTimeout(() => animateCount('cities', 3000, 2000), 300);
+                    setTimeout(() => animateCount('clients', 8000, 2000), 450);
                 }
             },
             { threshold: 0.3 }
@@ -56,13 +56,13 @@ export default function Explore() {
                     <button className="enquire-btn">Enquire Now</button>
                 </div>
 
-              
+
 
                 {/* Stats Row */}
                 <div className="row g-0" style={{ justifyContent: 'space-between' }}>
 
                     {/* Projects Done */}
-                    <div className="col-lg-2 col-md-6 col-6">
+                    <div className="col-lg-2 col-md-4 col-4">
                         <div className="stat-item ">
                             <div className="stat-number">
                                 {counts.projects.toLocaleString()}+
@@ -71,10 +71,10 @@ export default function Explore() {
                         </div>
                     </div>
                     {/*  */}
-<div className="col-lg-1 d-none d-lg-block has-border"></div> 
+                    <div className="col-lg-1 col-1  has-border"></div>
 
                     {/* Services Since */}
-                    <div className="col-lg-2 col-md-6 col-6">
+                    <div className="col-lg-2 col-md-4 col-4">
                         <div className="stat-item ">
                             <div className="stat-number">
                                 {counts.year.toLocaleString()}+
@@ -83,9 +83,9 @@ export default function Explore() {
                         </div>
                     </div>
                     {/*  */}
-<div className="col-lg-1 d-none d-lg-block has-border"></div> 
+                    <div className="col-lg-1 col-1 d-none  has-border"></div>
                     {/* Cities Covered */}
-                    <div className="col-lg-2 col-md-6 col-6">
+                    <div className="col-lg-2 col-md-4 col-4">
                         <div className="stat-item ">
                             <div className="stat-number">
                                 {counts.cities.toLocaleString()}+
@@ -94,9 +94,9 @@ export default function Explore() {
                         </div>
                     </div>
                     {/*  */}
-<div className="col-lg-1 d-none d-lg-block has-border"></div> 
+                    <div className="col-lg-1 col-1  has-border"></div>
                     {/* Happy Clients */}
-                    <div className="col-lg-2 col-md-6 col-6">
+                    <div className="col-lg-2 col-md-4 col-4">
                         <div className="stat-item">
                             <div className="stat-number">
                                 {counts.clients.toLocaleString()}+

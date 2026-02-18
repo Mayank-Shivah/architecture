@@ -61,7 +61,7 @@ export default function Header() {
                 </Link>
 
                 <NavLink to="/" end onClick={closeMenu}>
-                  House Plans
+                 Floor Plans
                 </NavLink>
 
                 <NavLink to="/design" onClick={closeMenu}>

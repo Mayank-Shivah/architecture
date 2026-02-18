@@ -93,9 +93,7 @@
 // Responsive
 @media (max-width: 1199px) {
     .stats-section {
-        .stats-title {
-            font-size: 28px;
-        }
+       
 
         .stat-number {
             font-size: 48px;
@@ -111,9 +109,7 @@
     .stats-section {
         padding: 50px 0;
 
-        .stats-title {
-            font-size: 26px;
-        }
+     
 
         .enquire-btn {
             padding: 12px 24px;
@@ -146,7 +142,7 @@
         }
 
         .enquire-btn {
-            width: 100%;
+        
             text-align: center;
         }
 
@@ -169,30 +165,27 @@
         }
 
         // Add bottom border for mobile
-        .col-6 {
-            &:nth-child(1),
-            &:nth-child(2) {
-                .stat-item {
-                    border-bottom: 1px solid #c8c8c8;
-                    padding-bottom: 20px;
-                    margin-bottom: 4px;
-                }
-            }
+        // .col-6 {
+        //     &:nth-child(1),
+        //     &:nth-child(2) {
+        //         .stat-item {
+        //             border-bottom: 1px solid #c8c8c8;
+        //             padding-bottom: 20px;
+        //             margin-bottom: 4px;
+        //         }
+        //     }
 
-            &:nth-child(1) .stat-item,
-            &:nth-child(3) .stat-item {
-                border-right: 1px solid #c8c8c8;
-            }
-        }
+        //     &:nth-child(1) .stat-item,
+        //     &:nth-child(3) .stat-item {
+        //         border-right: 1px solid #c8c8c8;
+        //     }
+        // }
     }
 }
 
 @media (max-width: 480px) {
     .stats-section {
-        .stats-title {
-            font-size: 22px;
-        }
-
+     
         .stat-number {
             font-size: 32px;
         }

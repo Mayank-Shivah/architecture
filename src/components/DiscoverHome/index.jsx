@@ -39,7 +39,7 @@ export default function DiscoverHome() {
                 </div>
 
                 <form className="search-form" onSubmit={handleSubmit}>
-                    <div className="row g-3 align-items-stretch">
+                    <div className="row g-3 align-items-stretch justify-content-center">
 
                         <div className="col-lg-3 col-md-6">
                             <input 
@@ -65,7 +65,7 @@ export default function DiscoverHome() {
                             />
                         </div>
 
-                        <div className="col-lg-3 col-md-6">
+                        {/* <div className="col-lg-3 col-md-6">
                             <select
                                 name="style"
                                 value={formData.style}
@@ -78,7 +78,7 @@ export default function DiscoverHome() {
                                 <option value="contemporary">Contemporary</option>
                                 <option value="traditional">Traditional</option>
                             </select>
-                        </div>
+                        </div> */}
 
                         <div className="col-lg-3 col-md-12">
                             <button type="submit" className="explore-btn">
