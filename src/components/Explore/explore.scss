@@ -65,6 +65,9 @@
     }
   .has-border {
             border-right: 1px solid #c8c8c8;
+            @media screen and (max-width: 991px) {
+                 border-right:none;
+            }
         }
     .stat-number {
      font-family: "Outfit", sans-serif;
@@ -157,7 +160,7 @@
 
         .stat-item {
             padding: 20px 16px 20px 0;
-border-bottom: 1px solid #8a8a8a;
+// border-bottom: 1px solid #8a8a8a;
             &.has-border {
                 // Reset right border on mobile
                 border-right: none;

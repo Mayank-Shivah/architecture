@@ -55,73 +55,64 @@ export default function CategorySlider() {
     arrows: false,
     infinite: true,
     autoplay: true,
-    autoplaySpeed: 3500,
-    speed: 600,
+    autoplaySpeed: 3000,
+    speed: 500,
     slidesToShow: 5,
     slidesToScroll: 1,
-    swipe: true,
-    touchMove: true,
-    cssEase: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    swipeToSlide: true,
+    cssEase: "ease-in-out",
 
     responsive: [
       {
         breakpoint: 1200,
-        settings: {
-          slidesToShow: 4,
-        },
+        settings: { slidesToShow: 4 }
       },
       {
         breakpoint: 992,
-        settings: {
-          slidesToShow: 3,
-        },
+        settings: { slidesToShow: 3 }
       },
       {
         breakpoint: 768,
-        settings: {
-          slidesToShow: 2,
-        },
+        settings: { slidesToShow: 2 }
       },
       {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-        },
-      },
-    ],
+        breakpoint: 576,
+        settings: { slidesToShow: 1 }
+      }
+    ]
   };
 
   return (
     <section className="category-slider-section">
       <div className="container">
-        <div className="title-wrapper mb-0 ">
+        <div className="title-wrapper">
           <div className="line"></div>
           <h2>Browse by Category</h2>
           <div className="line"></div>
         </div>
 
-        <div className="section-header">
-          <p className="section-subtitle">
-            Explore our diverse collection of architectural designs
-          </p>
-        </div>
+        <p className="section-subtitle">
+          Explore our diverse collection of architectural designs
+        </p>
 
         <div className="slider-wrapper">
-          <Slider {...settings} className="slider-container">
+          <Slider {...settings}>
             {categories.map((category) => (
-              <div key={category.id} className="category-card">
-                <div
-                  className="icon-wrapper"
-                  style={{ background: category.bgGradient }}
-                >
-                  <img
-                    src={category.icon}
-                    alt={category.title}
-                    className="category-icon-img"
-                  />
+              <div key={category.id}>
+                <div className="category-card">
+                  <div
+                    className="icon-wrapper"
+                    style={{ background: category.bgGradient }}
+                  >
+                    <img
+                      src={category.icon}
+                      alt={category.title}
+                      className="category-icon-img"
+                    />
+                  </div>
+                  <h3 className="category-title">{category.title}</h3>
+                  <p className="category-count">{category.count}</p>
                 </div>
-                <h3 className="category-title">{category.title}</h3>
-                <p className="category-count">{category.count}</p>
               </div>
             ))}
           </Slider>
