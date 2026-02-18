@@ -3,28 +3,17 @@
     background: linear-gradient(180deg, #fefefe 0%, #f8f9fa 100%);
     position: relative;
     overflow: hidden;
-    padding:50px 0px;
-
+    padding: 50px 0px;
     .section-header {
         text-align: center;
-   
     }
     .section-subtitle {
-     font-size: 18px;
+        font-size: 18px;
         font-weight: 400;
         color: #6b7280;
         margin: 0;
         letter-spacing: 0.01em;
     }
-
-    .slider-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        padding: 0;
-    }
-
 
     .slider-container {
         flex: 1;
@@ -37,23 +26,16 @@
         }
     }
 
-    .slider-track {
-        display: flex;
-        gap: 20px;
-        user-select: none;
-        will-change: transform;
-        -webkit-user-drag: none;
-        margin-top: 18px;
-        margin-bottom: 28px;
-    }
+
 
     .category-card {
         flex: 0 0 calc(16.666% - 20px);
         background: white;
         border-radius: 8px;
         padding: 32px 20px;
+        margin: 20px 0px;
         text-align: center;
-     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+        box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         // border: 1px solid #f3f4f6;
         cursor: pointer;
@@ -152,44 +134,9 @@
         }
     }
 
-    .slider-dots {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-       .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #d1d5db;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            padding: 0;
-
-            &.active {
-                background: var(--btn-bg);
-                width: 30px;
-                border-radius: 5px;
-            }
-
-            &:hover:not(.active) {
-                background: #9ca3af;
-                transform: scale(1.2);
-            }
-        }
-    }
 }
 
-// Responsive Design
-@media (max-width: 1400px) {
-    .category-slider-section {
-        .category-card {
-            flex: 0 0 calc(20% - 20px);
-        }
-
-      
-    }
-}
+// Responsive Desig
 
 @media (max-width: 1024px) {
     .category-slider-section {
@@ -203,11 +150,7 @@
             font-size: 16px;
         }
 
-        .category-card {
-            flex: 0 0 calc(25% - 18px);
-            padding: 28px 16px;
-        }
-
+    
         .icon-wrapper {
             width: 60px;
             height: 60px;
@@ -227,7 +170,7 @@
     .category-slider-section {
         padding: 60px 0;
 
-       
+
         .section-title {
             font-size: 30px;
         }
@@ -235,17 +178,6 @@
         .section-subtitle {
             font-size: 15px;
         }
-
-        .category-card {
-            flex: 0 0 calc(33.333% - 16px);
-            padding: 24px 12px;
-        }
-
-        .nav-btn {
-            width: 45px;
-            height: 45px;
-        }
-
         .slider-wrapper {
             gap: 20px;
         }
@@ -259,23 +191,8 @@
 @media (max-width: 480px) {
     .category-slider-section {
         padding: 50px 0;
-
         .section-title {
             font-size: 26px;
-        }
-
-        .category-card {
-            flex: 0 0 calc(50% - 8px);
-        }
-
-        .nav-btn {
-            width: 40px;
-            height: 40px;
-
-            svg {
-                width: 18px;
-                height: 18px;
-            }
         }
 
         .slider-wrapper {
@@ -304,14 +221,18 @@
         }
     }
 }
-
-img, svg {
+img,
+svg {
     vertical-align: middle;
 }
-
 .category-icon-img {
     width: 40px;
     height: 40px;
     object-fit: contain;
     filter: invert(1);
+}
+
+.category-slider-section .slider-wrapper .slick-dots {
+    bottom: 0px !important;
+    position: unset;
 }

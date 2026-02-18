@@ -2,7 +2,6 @@
 
 .cta-banner {
     padding: 40px 0;
-    
     position: relative;
     overflow: hidden;
 
@@ -21,9 +20,15 @@
 
     // ── Review Slider ──────────────────────────────────────
     .review-slider {
-      cursor: default;
-    border-bottom: 1px solid #ededed;
-    padding-bottom: 27px;
+        cursor: default;
+        border-bottom: 1px solid #ededed;
+        padding-bottom: 27px;
+
+        @media screen and (max-width: 575px) {
+            border-bottom: none;
+            padding-bottom: 0px;
+
+        }
     }
 
     .review-card {
@@ -31,8 +36,15 @@
     }
 
     @keyframes fadeSlide {
-        from { opacity: 0; transform: translateX(-16px); }
-        to   { opacity: 1; transform: translateX(0); }
+        from {
+            opacity: 0;
+            transform: translateX(-16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
     }
 
     .review-inner {
@@ -48,7 +60,7 @@
         border-radius: 12px;
         object-fit: cover;
         flex-shrink: 0;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
     .review-text-block {
@@ -77,7 +89,7 @@
 
         font-size: 14px;
         font-weight: 600;
-        color:  #131211;
+        color: #131211;
         margin-bottom: 10px;
     }
 
@@ -86,7 +98,6 @@
         background: transparent;
         border: none;
         border-radius: 6px;
-     
         font-size: 12px;
         font-weight: 600;
         color: #131211;
@@ -95,9 +106,7 @@
         letter-spacing: 0.02em;
 
         &:hover {
-        
             color: rgb(0, 0, 0);
-            
         }
     }
 
@@ -128,16 +137,16 @@
 
     // Trust Badges
     .trust-badges {
-       
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: #f5f5f5;
-    width: fit-content;
-    border-radius: 10px;
-    margin: 0 auto;
-    padding: 16px;
-    margin-top: 20px;
+
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: #f5f5f5;
+        width: fit-content;
+        border-radius: 10px;
+        margin: 0 auto;
+        padding: 16px;
+        margin-top: 20px;
 
     }
 
@@ -146,9 +155,23 @@
         align-items: center;
         gap: 8px;
 
-        .visa {  font-weight: 800; font-size: 14px; color: #1a1f71; letter-spacing: 0.02em; }
-        .mc   { font-size: 12px; color: #eb001b; }
-        .vpa  { font-weight: 700; font-size: 12px; color: #ff6600; }
+        .visa {
+            font-weight: 800;
+            font-size: 14px;
+            color: #1a1f71;
+            letter-spacing: 0.02em;
+        }
+
+        .mc {
+            font-size: 12px;
+            color: #eb001b;
+        }
+
+        .vpa {
+            font-weight: 700;
+            font-size: 12px;
+            color: #ff6600;
+        }
     }
 
     .divider-v {
@@ -158,7 +181,7 @@
     }
 
     .badge-text {
- 
+
         font-size: 13px;
         font-weight: 500;
         color: #000;
@@ -177,7 +200,7 @@
     }
 
     .cta-title {
-       text-align: center;
+        text-align: center;
         font-size: 34px;
         font-weight: 700;
         color: #000000;
@@ -187,7 +210,7 @@
     }
 
     .cta-subtitle {
-          text-align: center;
+        text-align: center;
         font-size: 16px;
         font-weight: 400;
         color: #6b6b6b;
@@ -203,7 +226,7 @@
         color: white;
         border: none;
         border-radius: 8px;
-      justify-content: center;
+        justify-content: center;
         font-size: 16px;
         font-weight: 600;
         cursor: pointer;
@@ -236,7 +259,9 @@
         font-weight: 500;
         color: #555555;
 
-        svg { color: #2a6b3c; }
+        svg {
+            color: #2a6b3c;
+        }
     }
 }
 
@@ -254,8 +279,13 @@
     backdrop-filter: blur(4px);
 
     @keyframes overlayIn {
-        from { opacity: 0; }
-        to   { opacity: 1; }
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
     }
 }
 
@@ -267,11 +297,18 @@
     width: 100%;
     position: relative;
     animation: popupIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
 
     @keyframes popupIn {
-        from { opacity: 0; transform: scale(0.88) translateY(20px); }
-        to   { opacity: 1; transform: scale(1) translateY(0); }
+        from {
+            opacity: 0;
+            transform: scale(0.88) translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
     }
 }
 
@@ -312,7 +349,7 @@
     height: 80px;
     border-radius: 10px;
     object-fit: cover;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     flex-shrink: 0;
 }
 
@@ -321,7 +358,7 @@
 }
 
 .popup-name {
-    
+
     font-size: 22px;
     font-weight: 700;
     color: #1a1a1a;
@@ -330,12 +367,15 @@
 
 .popup-stars {
     margin-bottom: 6px;
-    .star { color: #f59e0b; font-size: 16px; }
+
+    .star {
+        color: #f59e0b;
+        font-size: 16px;
+    }
 }
 
 .popup-plan {
     display: block;
-
     font-size: 13px;
     font-weight: 500;
     color: #2a6b3c;
@@ -343,7 +383,6 @@
 }
 
 .popup-date {
-
     font-size: 12px;
     color: #999;
 }
@@ -353,16 +392,8 @@
     margin-bottom: 24px;
 }
 
-// .big-quote {
-//     font-size: 80px;
-//     color: #e8e0d4;
-//     line-height: 0.6;
-//     margin-bottom: 16px;
-//     user-select: none;
-// }
-
 .popup-review-text {
-   
+
     font-size: 16px;
     font-weight: 400;
     color: #444;
@@ -387,7 +418,9 @@
     font-weight: 600;
     color: #2a6b3c;
 
-    svg { color: #2a6b3c; }
+    svg {
+        color: #2a6b3c;
+    }
 }
 
 // ── Responsive ─────────────────────────────────────────────
@@ -402,22 +435,41 @@
             margin-top: 8px;
         }
 
-        .cta-title { font-size: 28px; }
-        .section-divider { display: none; }
+        .cta-title {
+            font-size: 28px;
+        }
+
+        .section-divider {
+            display: none;
+        }
     }
 }
 
 @media (max-width: 575px) {
     .cta-banner {
-        .cta-title { font-size: 24px; }
-        .ai-btn { width: 100%; justify-content: center; }
-        .security-badges { gap: 16px; }
+        .cta-title {
+            font-size: 24px;
+        }
+
+        .ai-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .security-badges {
+            gap: 16px;
+        }
     }
 
     .review-popup {
         padding: 28px 20px;
     }
 
-    .popup-name { font-size: 18px; }
-    .popup-review-text { font-size: 15px; }
+    .popup-name {
+        font-size: 18px;
+    }
+
+    .popup-review-text {
+        font-size: 15px;
+    }
 }

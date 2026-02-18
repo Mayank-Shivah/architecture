@@ -53,10 +53,7 @@ li {
       display: none;
     }
 
-    h2 {
-      text-align: center;
-      font-size: 24px;
-    }
+
   }
 
 }
@@ -66,25 +63,82 @@ li {
   display: flex;
   align-items: center;
   justify-content: center;
-
-
   @media screen and (max-width:768px) {
     margin-bottom: 20PX;
-
   }
-
   .line {
     height: 1px;
     width: 80px;
     background: #d4d4d4;
     margin: 0 20px;
   }
-
   h2 {
-
     font-size: 35px;
     font-weight: 700;
     color: #000000;
     margin: 0;
+    @media screen and (max-width:768px) {
+      font-size: 25px;
+    }
   }
 }
+.slick-slide {
+  padding: 0 10px;
+}
+
+.slick-list {
+  margin: 0 -10px;
+}
+
+.slick-dots li button:before {
+  font-size: 10px;
+  color: #bbb;
+}
+
+.slick-dots li.slick-active button:before {
+  color: var(--btn-bg);
+}
+
+/* ===== Custom Pill Dots ===== */
+
+.slick-dots {
+  bottom: -30px;
+  display: flex !important;
+  justify-content: center;
+  gap: 8px;
+  position: unset;
+}
+
+.slick-dots li {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+.slick-dots li button {
+  padding: 0;
+}
+
+.slick-dots li button:before {
+  display: none; // remove default dot
+}
+
+/* Default dot */
+.slick-dots li button {
+  width: 10px !important;
+  height: 10px !important;
+  background: #e6e6e6 !important;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Active pill dot */
+.slick-dots li.slick-active button {
+  width: 35px !important;
+  height: 10px;
+  border-radius: 20px;
+  background: var(--btn-bg) !important; // your theme color
+}
+
+
+// 

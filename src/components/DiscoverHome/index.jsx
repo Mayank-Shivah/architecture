@@ -34,7 +34,7 @@ export default function DiscoverHome() {
 
                 <div className="title-wrapper">
                     <div className="line"></div>
-                    <h2>Discover Your Ideal Home</h2>
+                    <h2 className="mb-1 mb-md-3">Discover Your Ideal Home</h2>
                     <div className="line"></div>
                 </div>
 

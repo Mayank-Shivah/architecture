@@ -52,7 +52,7 @@ export default function BlogSection() {
                 </div>
 
                 {/* Blog Cards */}
-                <div className="row g-4">
+                <div className="row g-4 mt-3">
                     {blogs.map((blog) => (
                         <div key={blog.id} className="col-lg-4 col-md-6">
                             <div className="blog-card">

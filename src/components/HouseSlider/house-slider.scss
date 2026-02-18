@@ -3,26 +3,37 @@
 .house-slider-section {
     background: #fff;
     overflow: hidden;
+    padding: 20px 0;
+.slick-slide {
+    padding: 0px  !important;
 
+padding-left: 10px !important;
+}
+    .container {
+
+        
+        @media (max-width: 768px) {
+            padding: 0 15px;
+        }
+    }
 
     .slider-wrapper {
         position: relative;
-        display: flex;
-        align-items: center;
         gap: 30px;
-        margin-bottom: 15px;
+        margin-bottom: 15px;  cursor: grab;
     }
 
     .nav-btn {
         width: 50px;
-        display: none;
         height: 50px;
         border-radius: 50%;
         background: white;
         border: 2px solid #e0e0e0;
         color: #333;
         cursor: pointer;
-
+        display: flex;
+        align-items: center;
+        justify-content: center;
         transition: all 0.3s ease;
         flex-shrink: 0;
         z-index: 10;
@@ -43,6 +54,7 @@
         flex: 1;
         overflow: hidden;
         cursor: grab;
+        touch-action: pan-y pinch-zoom;
 
         &:active {
             cursor: grabbing;
@@ -54,6 +66,8 @@
         gap: 20px;
         user-select: none;
         padding-bottom: 20px;
+        will-change: transform;
+        -webkit-user-drag: none;
     }
 
     .house-card {
@@ -63,7 +77,8 @@
         overflow: hidden;
         box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
         transition: all 0.4s ease;
-margin-top: 20px;
+        margin-top: 20px;
+
         &:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
@@ -105,7 +120,6 @@ margin-top: 20px;
             padding: 7px;
             height: 29px;
             background-color: #0c0b0b7a;
-
             border-radius: 50%;
             border: none;
             color: #ffffff;
@@ -116,8 +130,12 @@ margin-top: 20px;
             transition: all 0.3s ease;
             backdrop-filter: blur(8px);
 
-            &:hover {
+            svg {
+                width: 15px;
+                height: 15px;
+            }
 
+            &:hover {
                 color: var(--btn-bg);
                 transform: scale(1.1);
             }
@@ -133,7 +151,6 @@ margin-top: 20px;
     }
 
     .house-title {
-
         font-size: 17px;
         font-weight: 500;
         color: #000;
@@ -150,7 +167,6 @@ margin-top: 20px;
     }
 
     .price {
-
         font-size: 24px;
         font-weight: 600;
         color: #000;
@@ -178,14 +194,12 @@ margin-top: 20px;
         color: rgb(59, 59, 59);
         border: none;
         border-radius: 6px;
-
         font-size: 14px;
         font-weight: 500;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        transition: all 0.3s ease;
 
         svg {
             transition: transform 0.3s ease;
@@ -214,7 +228,7 @@ margin-top: 20px;
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: #ddd;
+            background: #000000;
             border: none;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -236,22 +250,116 @@ margin-top: 20px;
 
 // Responsive Design
 @media (max-width: 1200px) {
-    .house-slider-section .house-card {
-        flex: 0 0 calc(33.333% - 14px);
+    .house-slider-section {
+        .house-card {
+            flex: 0 0 calc(33.333% - 14px);
+        }
     }
 }
 
 @media (max-width: 768px) {
     .house-slider-section {
-        padding: 0px 0;
+        padding: 15px 0;
+
+        .slider-wrapper {
+            gap: 15px;
+        }
 
         .house-card {
             flex: 0 0 calc(50% - 10px);
+            margin-top: 10px;
         }
 
         .nav-btn {
             width: 40px;
             height: 40px;
+            display: none;
+        }
+
+        .card-image {
+            height: 180px;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .house-title {
+            font-size: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+        }
+
+        .slider-track {
+            gap: 15px;
+            padding-bottom: 15px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .house-slider-section {
+        padding: 0px 0;
+
+        .container {
+            padding: 0 10px;
+        }
+
+        .house-card {
+            flex: 0 0 calc(100% - 20px);
+            margin-top: 5px;
+        }
+
+        .slider-wrapper {
+            gap: 0;
+        }
+
+        .slider-track {
+            gap: 20px;
+        }
+
+        .nav-btn {
+            display: none;
+        }
+
+        .card-image {
+            height: 200px;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .house-title {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+        }
+
+        .rating .star {
+            font-size: 13px;
+        }
+
+        .open-plan-btn {
+            padding: 12px 18px;
+            font-size: 14px;
+        }
+    }
+}
+
+@media (max-width: 375px) {
+    .house-slider-section {
+        .house-card {
+            flex: 0 0 calc(100% - 20px);
+        }
+
+        .slider-track {
+            gap: 20px;
         }
 
         .card-image {
@@ -260,18 +368,3 @@ margin-top: 20px;
     }
 }
 
-@media (max-width: 480px) {
-    .house-slider-section {
-        .house-card {
-            flex: 0 0 calc(100% - 10px);
-        }
-
-        .slider-wrapper {
-            gap: 10px;
-        }
-
-        .nav-btn {
-            display: none;
-        }
-    }
-}

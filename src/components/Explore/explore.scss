@@ -22,7 +22,7 @@
     }
 
     .stats-title {
-        font-size: 32px;
+        font-size: 35px;
         font-weight: 700;
         color: #1a1a1a;
         margin: 0;
@@ -157,7 +157,7 @@
 
         .stat-item {
             padding: 20px 16px 20px 0;
-
+border-bottom: 1px solid #8a8a8a;
             &.has-border {
                 // Reset right border on mobile
                 border-right: none;

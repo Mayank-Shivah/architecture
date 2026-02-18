@@ -3,7 +3,7 @@
   padding: 70px 0 30px;
   font-size: 14px;
   color: #444;
-text-align: start;
+text-align: start !important;
   h6 {
     font-weight: 600;
 
@@ -27,7 +27,9 @@ text-align: start;
   .newsletter {
     position: relative;
     margin-top: 7px;
-
+@media screen and (max-width: 575px) {
+          margin-bottom: 20px;
+        }
     input {
       width: 100%;
       padding: 10px 45px 10px 15px;
@@ -117,6 +119,9 @@ text-align: start;
 
   hr {
     margin: 40px 0 20px;
+    @media screen and (max-width:768px) {
+      margin: 15px 0 20px;
+    }
   }
 
   .footer-bottom {

@@ -166,6 +166,7 @@
         position: relative;
         overflow: hidden;
         display: flex;
+        justify-content: space-between;
         align-items: center;
 
 
@@ -251,10 +252,7 @@
             height: 220px;
         }
 
-        .blog-content {
-            padding: 24px;
-        }
-
+    
         .blog-title {
             font-size: 20px;
             margin-bottom: 20px;
@@ -279,9 +277,7 @@
             height: 200px;
         }
 
-        .blog-content {
-            padding: 20px;
-        }
+   
 
         .blog-title {
             font-size: 18px;
