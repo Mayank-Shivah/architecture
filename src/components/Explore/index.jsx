@@ -1,4 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import './explore.scss';
 
 export default function Explore() {
@@ -58,54 +63,60 @@ export default function Explore() {
 
 
 
-                {/* Stats Row */}
-                <div className="row g-0" style={{ justifyContent: 'space-between' }}>
-
+                {/* Stats Slider */}
+                <Swiper
+                    modules={[Navigation, Pagination]}
+                    pagination={{ clickable: true }}
+                    spaceBetween={20}
+                    breakpoints={{
+                        0: { slidesPerView: 2 },
+                        576: { slidesPerView: 2 },
+                        768: { slidesPerView: 2 },
+                        992: { slidesPerView: 3 },
+                        1200: { slidesPerView: 4 }
+                    }}
+                    className="stats-swiper"
+                >
                     {/* Projects Done */}
-                    <div className="col-lg-2 col-md-4 col-4">
-                        <div className="stat-item ">
+                    <SwiperSlide>
+                        <div className="stat-item">
                             <div className="stat-number">
                                 {counts.projects.toLocaleString()}+
                             </div>
                             <div className="stat-label">Projects Done</div>
                         </div>
-                    </div>
-                    {/*  */}
-                    <div className="col-lg-1 col-1  has-border"></div>
+                    </SwiperSlide>
 
                     {/* Services Since */}
-                    <div className="col-lg-2 col-md-4 col-4">
-                        <div className="stat-item ">
+                    <SwiperSlide>
+                        <div className="stat-item">
                             <div className="stat-number">
                                 {counts.year.toLocaleString()}+
                             </div>
                             <div className="stat-label">Services Since</div>
                         </div>
-                    </div>
-                    {/*  */}
-                    <div className="col-lg-1 col-1 d-none d-lg-block  has-border"></div>
+                    </SwiperSlide>
+
                     {/* Cities Covered */}
-                    <div className="col-lg-2 col-md-4 col-4">
-                        <div className="stat-item ">
+                    <SwiperSlide>
+                        <div className="stat-item">
                             <div className="stat-number">
                                 {counts.cities.toLocaleString()}+
                             </div>
                             <div className="stat-label">Cities Covered</div>
                         </div>
-                    </div>
-                    {/*  */}
-                    <div className="col-lg-1 col-1  has-border"></div>
+                    </SwiperSlide>
+
                     {/* Happy Clients */}
-                    <div className="col-lg-2 col-md-4 col-4">
+                    <SwiperSlide>
                         <div className="stat-item">
                             <div className="stat-number">
                                 {counts.clients.toLocaleString()}+
                             </div>
                             <div className="stat-label">Happy Clients</div>
                         </div>
-                    </div>
-
-                </div>
+                    </SwiperSlide>
+                </Swiper>
             </div>
         </section>
     );

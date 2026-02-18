@@ -1,10 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import './why-choose.scss';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 export default function WhyChoose() {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
-    const autoplayRef = useRef(null);
 
     const features = [
         {
@@ -54,35 +56,6 @@ export default function WhyChoose() {
         }
     ];
 
-    // Autoplay functionality
-    useEffect(() => {
-        if (!isPaused) {
-            autoplayRef.current = setInterval(() => {
-                setCurrentIndex((prevIndex) => 
-                    prevIndex === portfolioItems.length - 1 ? 0 : prevIndex + 1
-                );
-            }, 4000);
-        }
-
-        return () => {
-            if (autoplayRef.current) {
-                clearInterval(autoplayRef.current);
-            }
-        };
-    }, [isPaused, portfolioItems.length]);
-
-    const nextSlide = () => {
-        setCurrentIndex((prevIndex) => 
-            prevIndex === portfolioItems.length - 1 ? 0 : prevIndex + 1
-        );
-    };
-
-    const prevSlide = () => {
-        setCurrentIndex((prevIndex) => 
-            prevIndex === 0 ? portfolioItems.length - 1 : prevIndex - 1
-        );
-    };
-
     return (
         <section className="why-choose-section">
             <div className="container">
@@ -94,8 +67,8 @@ export default function WhyChoose() {
                             
                             <div className="features-list">
                                 {features.map((feature, index) => (
-                                   <div>
-                                     <div key={index} className="feature-item">
+                                   <div key={index}>
+                                     <div className="feature-item">
                                         <div className="feature-icon">
                                             <img 
                                                 src={feature.icon} 
@@ -126,63 +99,73 @@ export default function WhyChoose() {
                     {/* Right Side - Portfolio Slider */}
                     <div className="col-lg-6">
                         <div className="portfolio-slider-wrapper">
-                     
-
-                            <div 
-                                className="portfolio-slider"
-                                onMouseEnter={() => setIsPaused(true)}
-                                onMouseLeave={() => setIsPaused(false)}
+                            <Swiper
+                                modules={[Navigation, Pagination, Autoplay]}
+                                slidesPerView={1}
+                                spaceBetween={20}
+                                pagination={{ clickable: true }}
+                                autoplay={{ delay: 4000, disableOnInteraction: false }}
+                                loop={true}
+                                breakpoints={{
+                                  0: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 16,
+                                  },
+                                  576: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 16,
+                                  },
+                                  768: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 18,
+                                  },
+                                  992: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 20,
+                                  },
+                                  1200: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 20,
+                                  },
+                                }}
+                                className="portfolio-swiper"
                             >
-                                {portfolioItems.map((item, index) => (
-                                    <div 
-                                        key={item.id} 
-                                        className={`portfolio-card ${index === currentIndex ? 'active' : ''} ${index < currentIndex ? 'prev' : ''} ${index > currentIndex ? 'next' : ''}`}
-                                    >
-                                        <div className="card-image">
-                                            <img src={item.image} alt={item.title} />
-                                            <div className="image-overlay">
-                                                <button className="open-plan-btn">Open Plan</button>
+                                {portfolioItems.map((item) => (
+                                    <SwiperSlide key={item.id}>
+                                        <div className="portfolio-card">
+                                            <div className="card-image">
+                                                <img src={item.image} alt={item.title} />
+                                                <div className="image-overlay">
+                                                    <button className="open-plan-btn">Open Plan</button>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="card-info">
-                                            <div className="info-header">
-                                                <h3 className="card-title">{item.title} |  <span className="card-size">{item.size}</span></h3>
-                                               
-                                                  <div className="rating-stars">
-                                                {[...Array(5)].map((_, i) => (
-                                                    <span key={i} className="star">★</span>
-                                                ))}
-                                            </div>
-                                            </div>
-                                            <div className="info-details">
+                                            <div className="card-info">
+                                                <div className="info-header">
+                                                    <h3 className="card-title">{item.title} |  <span className="card-size">{item.size}</span></h3>
+                                                   
+                                                      <div className="rating-stars">
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <span key={i} className="star">★</span>
+                                                    ))}
+                                                </div>
+                                                </div>
+                                                <div className="info-details">
+                                                  
+                                                 
+                                                    <p>
+                                                        A spacious and well-balanced layout offering comfort, natural light, and efficient room planning—ideal for families.
+                                                    </p>
+                                                       {/* <div className="detail-item">
+                                                        <span className="detail-label">Reviews</span>
+                                                        <span className="detail-value">{item.reviews}</span>
+                                                    </div> */}
+                                                </div>
                                               
-                                             
-                                                <p>
-                                                    A spacious and well-balanced layout offering comfort, natural light, and efficient room planning—ideal for families.
-                                                </p>
-                                                   {/* <div className="detail-item">
-                                                    <span className="detail-label">Reviews</span>
-                                                    <span className="detail-value">{item.reviews}</span>
-                                                </div> */}
                                             </div>
-                                          
                                         </div>
-                                    </div>
+                                    </SwiperSlide>
                                 ))}
-                            </div>
-
-                      
-
-                            {/* Slider Dots */}
-                            <div className="slider-dots">
-                                {portfolioItems.map((_, index) => (
-                                    <button
-                                        key={index}
-                                        className={`dot ${index === currentIndex ? 'active' : ''}`}
-                                        onClick={() => setCurrentIndex(index)}
-                                    />
-                                ))}
-                            </div>
+                            </Swiper>
                         </div>
                     </div>
                 </div>

@@ -222,7 +222,7 @@
         align-items: center;
         gap: 10px;
         padding: 14px 32px;
-        background: #2a6b3c;
+  background: linear-gradient(135deg, var(--btn-bg), var(--btn-secondary-bg));
         color: white;
         border: none;
         border-radius: 8px;
@@ -236,7 +236,7 @@
         margin: 0 auto;
 
         &:hover {
-            background: #1f5230;
+     background: linear-gradient(135deg, var(--btn-bg), var(--btn-secondary-bg));
             transform: translateY(-2px);
             box-shadow: 0 8px 28px rgba(42, 107, 60, 0.4);
         }
