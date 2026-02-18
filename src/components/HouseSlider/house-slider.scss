@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+.house-slider-section {
+
+    background: #fff;
+    overflow: hidden;
+
+
+    .slider-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 15px;
+    }
+
+    .nav-btn {
+        width: 50px;
+        display: none;
+        height: 50px;
+        border-radius: 50%;
+        background: white;
+        border: 2px solid #e0e0e0;
+        color: #333;
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+        z-index: 10;
+
+        &:hover {
+            background: #333;
+            color: white;
+            border-color: #333;
+            transform: scale(1.1);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+    .slider-container {
+        flex: 1;
+        overflow: hidden;
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    .slider-track {
+        display: flex;
+        gap: 20px;
+        user-select: none;
+        padding-bottom: 20px;
+    }
+
+    .house-card {
+        flex: 0 0 calc(25% - 15px);
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+        transition: all 0.4s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+            .card-image img {
+                transform: scale(1.1);
+            }
+
+            .open-plan-btn {
+                background: #e0e0e081;
+                transition: 0.3s ease;
+
+                &:hover {
+                    background: linear-gradient(135deg, var(--btn-secondary-bg), var(--btn-bg));
+                    color: #fff;
+                }
+            }
+        }
+    }
+
+    .card-image {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+        background: #f0f0f0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 29px;
+            padding: 7px;
+            height: 29px;
+            background-color: #0c0b0b7a;
+
+            border-radius: 50%;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+
+            &:hover {
+
+                color: var(--btn-bg);
+                transform: scale(1.1);
+            }
+
+            &:active {
+                transform: scale(0.9);
+            }
+        }
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .house-title {
+
+        font-size: 17px;
+        font-weight: 500;
+        color: #000;
+        margin: 0 0 12px 0;
+        line-height: 1.4;
+        text-align: start;
+    }
+
+    .price-rating {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .price {
+
+        font-size: 24px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    .rating {
+        display: flex;
+        gap: 2px;
+
+        .star {
+            color: #ddd;
+            font-size: 14px;
+
+            &.filled {
+                color: var(--btn-bg);
+            }
+        }
+    }
+
+    .open-plan-btn {
+        width: 100%;
+        padding: 12px 20px;
+        background: #e0e0e0;
+        transition: 0.3s ease;
+        color: rgb(59, 59, 59);
+        border: none;
+        border-radius: 6px;
+
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+
+        svg {
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            background: #d4a574;
+
+            svg {
+                transform: translateX(5px);
+            }
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+
+    .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 0px;
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+
+            &.active {
+                background: var(--btn-bg);
+                width: 30px;
+                border-radius: 5px;
+            }
+
+            &:hover:not(.active) {
+                background: #bbb;
+                transform: scale(1.2);
+            }
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+    .house-slider-section .house-card {
+        flex: 0 0 calc(33.333% - 14px);
+    }
+}
+
+@media (max-width: 768px) {
+    .house-slider-section {
+        padding: 50px 0;
+
+        .house-card {
+            flex: 0 0 calc(50% - 10px);
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+        }
+
+        .card-image {
+            height: 180px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .house-slider-section {
+        .house-card {
+            flex: 0 0 calc(100% - 10px);
+        }
+
+        .slider-wrapper {
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: none;
+        }
+    }
+}

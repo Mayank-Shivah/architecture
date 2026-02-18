@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+.stats-section {
+    padding: 60px 0;
+    background: #ebebeb;
+
+ .col-lg-1{
+    @media (min-width: 992px) {
+    
+        flex: 0 0 auto;
+        width: 1.333333%;
+
+}
+ }
+    // Header
+    .stats-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        gap: 20px;
+    }
+
+    .stats-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    .enquire-btn {
+        flex-shrink: 0;
+        padding: 14px 32px;
+        background: #22c55e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 16px rgba(34, 197, 94, 0.25);
+        white-space: nowrap;
+
+        &:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+ 
+    // Stat Items
+    .stat-item {
+ 
+        position: relative;
+
+      
+    }
+  .has-border {
+            border-right: 1px solid #c8c8c8;
+        }
+    .stat-number {
+     font-family: "Outfit", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        color: #1a1a1a;
+        line-height: 1;
+        margin-bottom: 12px;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: #22c55e;
+        }
+    }
+
+    .stat-label {
+        font-size: 15px;
+        font-weight: 400;
+        color: #555555;
+        letter-spacing: 0.01em;
+    }
+}
+
+// Responsive
+@media (max-width: 1199px) {
+    .stats-section {
+        .stats-title {
+            font-size: 28px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+        }
+
+        .stat-item {
+            padding: 10px 24px 10px 0;
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .stats-section {
+        padding: 50px 0;
+
+        .stats-title {
+            font-size: 26px;
+        }
+
+        .enquire-btn {
+            padding: 12px 24px;
+            font-size: 15px;
+        }
+
+        .stat-number {
+            font-size: 42px;
+        }
+
+        .stat-item {
+            padding: 10px 20px 10px 0;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .stats-section {
+        padding: 40px 0;
+
+        .stats-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stats-title {
+            font-size: 24px;
+        }
+
+        .enquire-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+        }
+
+        .stat-item {
+            padding: 20px 16px 20px 0;
+
+            &.has-border {
+                // Reset right border on mobile
+                border-right: none;
+            }
+        }
+
+        // Add bottom border for mobile
+        .col-6 {
+            &:nth-child(1),
+            &:nth-child(2) {
+                .stat-item {
+                    border-bottom: 1px solid #c8c8c8;
+                    padding-bottom: 20px;
+                    margin-bottom: 4px;
+                }
+            }
+
+            &:nth-child(1) .stat-item,
+            &:nth-child(3) .stat-item {
+                border-right: 1px solid #c8c8c8;
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-section {
+        .stats-title {
+            font-size: 22px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+        }
+    }
+}
