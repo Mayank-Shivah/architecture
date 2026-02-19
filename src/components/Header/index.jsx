@@ -71,7 +71,9 @@ export default function Header() {
                 <NavLink to="/about" onClick={closeMenu}>
                   About Us
                 </NavLink>
-
+  <NavLink to="/property-listing" onClick={closeMenu}>
+                 Property Listing
+                </NavLink>
                 <NavLink to="/contact" onClick={closeMenu}>
                   Contact
                 </NavLink>

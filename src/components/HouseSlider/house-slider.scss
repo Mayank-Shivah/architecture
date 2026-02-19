@@ -4,17 +4,6 @@
     background: #fff;
     overflow: hidden;
     padding: 20px 0;
-
-    .container {
-        max-width: 1320px;
-        margin: 0 auto;
-        padding: 0 15px;
-
-        @media (max-width: 768px) {
-            padding: 0 15px;
-        }
-    }
-
     .slider-wrapper {
         position: relative;
         margin-bottom: 15px;

@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.property-banner {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80') ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: rgb(0 0 0 / 75%);
+    background-blend-mode: overlay;
+
+    // Content Container
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .banner-content {
+        text-align: center;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .banner-title {
+        font-family: 'Manrope', sans-serif;
+        font-size: 58px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 24px 0;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        animation: fadeSlideUp 0.8s ease backwards;
+
+        .highlight {
+            color: #22c55e;
+        }
+    }
+
+    .banner-subtitle {
+        font-family: 'Outfit', sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        color: #d1d5db;
+        margin: 0;
+        line-height: 1.7;
+        max-width: 900px;
+        margin: 0 auto;
+        animation: fadeSlideUp 0.8s ease backwards 0.1s;
+    }
+
+    // Animations
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+    .property-banner {
+        .banner-title {
+            font-size: 50px;
+        }
+
+        .banner-subtitle {
+            font-size: 17px;
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .property-banner {
+        min-height: 450px;
+        padding: 80px 0;
+
+        .banner-title {
+            font-size: 44px;
+        }
+
+        .banner-subtitle {
+            font-size: 16px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .property-banner {
+        min-height: 400px;
+        padding: 60px 0;
+
+        .banner-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+
+            .highlight {
+                display: inline;
+            }
+        }
+
+        .banner-subtitle {
+            font-size: 15px;
+            line-height: 1.65;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .property-banner {
+        min-height: 350px;
+        padding: 50px 0;
+
+        .container {
+            padding: 0 16px;
+        }
+
+        .banner-title {
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+
+        .banner-subtitle {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    }
+}
+
+@media (max-width: 400px) {
+    .property-banner {
+        .banner-title {
+            font-size: 26px;
+        }
+
+        .banner-subtitle {
+            font-size: 13px;
+        }
+    }
+}
