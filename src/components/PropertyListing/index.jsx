@@ -7,21 +7,20 @@ export default function PropertyListing() {
     const [sortBy, setSortBy] = useState('newest');
     const [sortOpen, setSortOpen] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 8;
+    const itemsPerPage = 6;
 
     // Filters state
     const [filters, setFilters] = useState({
-        priceRange: [''],
-        plotFacing: [''],
-        floors: [''],
-        builtUpArea: []
+        builtUpArea: [],
+        plotFacing: [],
+        floors: []
     });
 
     // Sample property data
     const allProperties = [
         {
             id: 1,
-            image: 'https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=800&q=80',
+            image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
             badge: 'Best Seller',
             badgeColor: 'green',
             title: 'Modern 5-Floor Commercial Building',
@@ -35,6 +34,7 @@ export default function PropertyListing() {
             discount: '25% Off',
             type: 'Commercial',
             priceRange: 'Under ₹2,000',
+            builtUpArea: '1000 - 5000 sq.ft',
             date: '2024-01-15'
         },
         {
@@ -53,6 +53,7 @@ export default function PropertyListing() {
             discount: '30% Off',
             type: 'Residential',
             priceRange: '₹2,000 - ₹5,000',
+            builtUpArea: '1000 - 5000 sq.ft',
             date: '2024-02-20'
         },
         {
@@ -71,6 +72,7 @@ export default function PropertyListing() {
             discount: '25% Off',
             type: 'Farmhouse',
             priceRange: '₹5,000 - ₹10,000',
+            builtUpArea: '1000 - 5000 sq.ft',
             date: '2024-01-10'
         },
         {
@@ -87,6 +89,7 @@ export default function PropertyListing() {
             discount: '22% Off',
             type: 'Residential',
             priceRange: '₹2,000 - ₹5,000',
+            builtUpArea: '1000 - 5000 sq.ft',
             date: '2024-03-05'
         },
         {
@@ -105,6 +108,100 @@ export default function PropertyListing() {
             discount: '25% Off',
             type: 'Institutional',
             priceRange: 'Above ₹10,000',
+            builtUpArea: '5000 - 10000 sq.ft',
+            date: '2024-02-15'
+        },
+          {
+            id: 6,
+            image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
+            badge: 'Best Seller',
+            badgeColor: 'green',
+            title: 'Modern 5-Floor Commercial Building',
+            plotSize: '41x64 ft',
+            area: '2624 sq.ft',
+            floors: 5,
+            facing: 'East',
+            reviews: 124,
+            price: 2999,
+            originalPrice: 3999,
+            discount: '25% Off',
+            type: 'Commercial',
+            priceRange: 'Under ₹2,000',
+            builtUpArea: '1000 - 5000 sq.ft',
+            date: '2024-01-15'
+        },
+        {
+            id: 7,
+            image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
+            badge: 'Premium',
+            badgeColor: 'blue',
+            title: 'Luxury Villa Design',
+            plotSize: '50x70 ft',
+            area: '3500 sq.ft',
+            floors: 2,
+            facing: 'North',
+            reviews: 89,
+            price: 4999,
+            originalPrice: 6999,
+            discount: '30% Off',
+            type: 'Residential',
+            priceRange: '₹2,000 - ₹5,000',
+            builtUpArea: '1000 - 5000 sq.ft',
+            date: '2024-02-20'
+        },
+        {
+            id: 8,
+            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
+            badge: 'Popular',
+            badgeColor: 'green',
+            title: 'Farmhouse Layout',
+            plotSize: '60x80 ft',
+            area: '4800 sq.ft',
+            floors: 1,
+            facing: 'South',
+            reviews: 156,
+            price: 5999,
+            originalPrice: 7999,
+            discount: '25% Off',
+            type: 'Farmhouse',
+            priceRange: '₹5,000 - ₹10,000',
+            builtUpArea: '1000 - 5000 sq.ft',
+            date: '2024-01-10'
+        },
+        {
+            id: 9,
+            image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80',
+            title: 'Contemporary Home',
+            plotSize: '40x60 ft',
+            area: '2400 sq.ft',
+            floors: 2,
+            facing: 'West',
+            reviews: 92,
+            price: 3499,
+            originalPrice: 4499,
+            discount: '22% Off',
+            type: 'Residential',
+            priceRange: '₹2,000 - ₹5,000',
+            builtUpArea: '1000 - 5000 sq.ft',
+            date: '2024-03-05'
+        },
+        {
+            id: 10,
+            image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80',
+            badge: 'Best Seller',
+            badgeColor: 'green',
+            title: 'School Building Design',
+            plotSize: '80x100 ft',
+            area: '8000 sq.ft',
+            floors: 3,
+            facing: 'East',
+            reviews: 210,
+            price: 8999,
+            originalPrice: 11999,
+            discount: '25% Off',
+            type: 'Institutional',
+            priceRange: 'Above ₹10,000',
+            builtUpArea: '5000 - 10000 sq.ft',
             date: '2024-02-15'
         }
     ];
@@ -131,9 +228,9 @@ export default function PropertyListing() {
             filtered = filtered.filter(p => p.type === activeTab);
         }
 
-        // Filter by price range
-        if (filters.priceRange.length > 0) {
-            filtered = filtered.filter(p => filters.priceRange.includes(p.priceRange));
+        // Filter by built-up area
+        if (filters.builtUpArea.length > 0) {
+            filtered = filtered.filter(p => filters.builtUpArea.includes(p.builtUpArea));
         }
 
         // Filter by facing
@@ -215,15 +312,15 @@ export default function PropertyListing() {
                 <div className="content-wrapper">
                     {/* Sidebar Filters */}
                     <aside className="sidebar">
-                        {/* Price Range */}
+                        {/* Built Up Area */}
                         <div className="filter-group">
-                            <h3 className="filter-title">Price Range</h3>
-                            {['Under ₹2,000', '₹2,000 - ₹5,000', '₹5,000 - ₹10,000', 'Above ₹10,000'].map(range => (
+                            <h3 className="filter-title">Built Up Area</h3>
+                            {['Under 1000 sq.ft', '1000 - 5000 sq.ft', '5000 - 10000 sq.ft', 'Above 10,000 sq.ft'].map(range => (
                                 <label key={range} className="checkbox-label">
                                     <input
                                         type="checkbox"
-                                        checked={filters.priceRange.includes(range)}
-                                        onChange={() => handleFilterChange('priceRange', range)}
+                                        checked={filters.builtUpArea.includes(range)}
+                                        onChange={() => handleFilterChange('builtUpArea', range)}
                                     />
                                     <span className="checkmark"></span>
                                     {range}
