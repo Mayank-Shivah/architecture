@@ -8,7 +8,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import Property from "./pages/Property";
 import ConsultPopup from "./components/ConsultPopup"; // ✅ FIXED
-
+import Signal from "./pages/Signal"; // ✅ FIXED: Import Signal page
 function App() {
   return (
     <Router>
@@ -18,6 +18,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/property-listing" element={<Property />} />
+          <Route path="/signal-property" element={<Signal/>} /> {/* ✅ FIXED: Added route for Signal Property page */}
         </Routes>
       </div>
       <ConsultPopup />

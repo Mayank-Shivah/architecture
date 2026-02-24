@@ -2,24 +2,31 @@
     position: relative;
     min-height: 600px;
     overflow: hidden;
-    background: #ffffff;
+    background-color: #000000d1;
+    background-blend-mode: color;
     display: flex;
     align-items: center;
-.hero-content-wrapper{
-    padding-top: 100px;
-}
+    background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    // .hero-content-wrapper {
+    //     padding-top: 100px;
+    // }
+
     .custom-btn-width {
         width: 236px;
     }
 
     /* Background Slider - Full Width */
     .hero-slider-bg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 1;
+        // position: absolute;
+        // top: 0;
+        // left: 0;
+        // width: 100%;
+        // height: 100%;
+        // z-index: 1;
 
         .hero-swiper {
             width: 100%;
@@ -29,29 +36,35 @@
         .slide-bg {
             width: 100%;
             height: 100%;
-            background-size: cover;
+            // background-size: cover;
             position: relative;
-            background-position: right;
-            background-repeat: no-repeat;
+            // background-position: right;
+            // background-repeat: no-repeat;
 
             /* Gradient overlay from left to make text readable */
-            &::after {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(to right, rgb(255 255 255) 37%, rgba(255, 255, 255, 0.85) 67%, rgba(255, 255, 255, 0.3) 83%, rgba(255, 255, 255, 0) 101%)
-            }
+            // &::after {
+            //     content: '';
+            //     position: absolute;
+            //     top: 0;
+            //     left: 0;
+            //     width: 100%;
+            //     height: 100%;
+            //     background: linear-gradient(to right, rgb(255 255 255) 37%, rgba(255, 255, 255, 0.85) 67%, rgba(255, 255, 255, 0.3) 83%, rgba(255, 255, 255, 0) 101%)
+            // }
 
             /* Zoom animation on active slide */
-            transition: transform 6s ease;
+            // transition: transform 6s ease;
+            .slide-image{
+                width: 100%;
+                height: 550px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
         }
 
-        .swiper-slide-active .slide-bg {
-            transform: scale(1.01);
-        }
+        // .swiper-slide-active .slide-bg {
+        //     transform: scale(1.01);
+        // }
 
         /* Navigation Arrows */
         .swiper-button-next,
@@ -79,37 +92,38 @@
             }
         }
 
-        .swiper-button-prev {
-            left: auto;
-            right: 70px;
-            bottom: 30px;
-            top: auto;
-        }
+        // .swiper-button-prev {
+        //     left: auto;
+        //     right: 70px;
+        //     bottom: 30px;
+        //     top: auto;
+        // }
 
-        .swiper-button-next {
-            right: 20px;
-            bottom: 30px;
-            top: auto;
-        }
+        // .swiper-button-next {
+        //     right: 20px;
+        //     bottom: 30px;
+        //     top: auto;
+        // }
 
         /* Pagination Bullets */
         .swiper-pagination {
             bottom: 30px;
-            left: 20px;
+           right: 20px;
             width: auto;
-            text-align: left;
+            text-align: center;
         }
 
         .swiper-pagination-bullet {
             background: #fff;
             opacity: 0.6;
-            width: 10px;
-            height: 10px;
+      width: 26px;
+    height: 7px;
+    border-radius: 10px;
         }
 
         .swiper-pagination-bullet-active {
             opacity: 1;
-            background: #fff;
+            background: var(--btn-bg);
         }
     }
 
@@ -123,10 +137,10 @@
 
     .hero-content {
         h1 {
-            font-size: 55px;
+            font-size: 50px;
             font-weight: 700;
             line-height: 1.25;
-            color: #2e2e2e;
+            color: #ffffff;
             margin-bottom: 20px;
 
             span {
@@ -137,7 +151,7 @@
         p {
             margin: 25px 0;
             font-size: 18px;
-            color: #6b6b6b;
+                color: #ffffff;
             text-align: start;
         }
 
@@ -172,10 +186,12 @@
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.3s ease;
-
+     color: #ffffff;
                 &:hover {
                     background: #eae7e2;
-                    border-color: #b8b8b8;   transform: translateY(-2px);  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+                    border-color: #b8b8b8;
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
                 }
             }
         }
@@ -187,7 +203,7 @@
                 align-items: center;
                 gap: 10px;
                 font-size: 14px;
-                color: #5e5e5e;
+                   color: #ffffff;
                 text-align: start;
 
                 .check {
@@ -232,10 +248,11 @@
 
     @media (max-width: 768px) {
         min-height: auto;
-.hero-content{
-    padding: 20px 20px;
-}
-       
+
+        .hero-content {
+            padding: 20px 20px;
+        }
+
         .hero-content h1 {
             font-size: 35px;
         }
@@ -252,24 +269,24 @@
             flex-direction: column;
 
             button {
-                       width: 276px;
+                width: 276px;
             }
         }
 
         /* On mobile, show slider below content */
         .hero-slider-bg {
             // position: relative;
-           
-         
+
+
 
             .slide-bg::after {
-                background:linear-gradient(to right, rgb(255 255 255) 21%, rgba(255, 255, 255, 0.75) 65%, rgba(255, 255, 255, 0.4) 100%);
+                background: linear-gradient(to right, rgb(255 255 255) 21%, rgba(255, 255, 255, 0.75) 65%, rgba(255, 255, 255, 0.4) 100%);
             }
 
-            .swiper-button-next,
-            .swiper-button-prev {
-                display: none;
-            }
+            // .swiper-button-next,
+            // .swiper-button-prev {
+            //     display: none;
+            // }
 
             .swiper-pagination {
                 left: 50%;
@@ -294,6 +311,6 @@
             font-size: 15px;
         }
 
-       
+
     }
 }

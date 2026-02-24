@@ -64,8 +64,8 @@ export default function Header() {
                  Floor Plans
                 </NavLink>
 
-                <NavLink to="/design" onClick={closeMenu}>
-                  Custom Design
+                <NavLink to="/signal-property" onClick={closeMenu}>
+                  Signal Properties
                 </NavLink>
 
                 <NavLink to="/about" onClick={closeMenu}>

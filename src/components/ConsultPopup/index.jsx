@@ -23,7 +23,7 @@ export default function ConsultPopup() {
   if (!show) return null;
 
   return (
-    <div className="popup-overlay">
+    <div className="popup-overlay first-popup">
       <div className="popup-box">
         <button className="close-btn" onClick={closePopup}>
           ✕

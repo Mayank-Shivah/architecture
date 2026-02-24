@@ -10,41 +10,12 @@ import { FaCheck } from "react-icons/fa";
 export default function HeroBanner() {
   return (
     <section className="hero-banner">
-      {/* Background Slider */}
-      <div className="hero-slider-bg">
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          autoplay={{ delay: 4000 }}
-          loop={true}
-          pagination={{ clickable: true }}
-          navigation={true}
-          className="hero-swiper"
-        >
-          <SwiperSlide>
-            <div
-              className="slide-bg"
-              style={{ backgroundImage: "url('/images/image-21173-8.webp')" }}
-            ></div>
-          </SwiperSlide>
-          <SwiperSlide>
-            <div
-              className="slide-bg"
-              style={{ backgroundImage: "url('/images/image-21173-11.webp')" }}
-            ></div>
-          </SwiperSlide>
-          <SwiperSlide>
-            <div
-              className="slide-bg"
-              style={{ backgroundImage: "url('/images/image-21173-8.webp')" }}
-            ></div>
-          </SwiperSlide>
-        </Swiper>
-      </div>
+
 
       {/* Fixed Content Overlay */}
       <div className="container">
-        <div className="row">
-          <div className="col-lg-7 col-md-8 col-sm-12">
+        <div className="row align-items-center justify-content-between">
+          <div className="col-lg-5 col-md-5 col-sm-12">
             <div className="hero-content-wrapper">
               <div className="hero-content">
                 <h1>
@@ -78,6 +49,56 @@ export default function HeroBanner() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+          <div className="col-lg-7 col-md-7">
+            {/* Background Slider */}
+            <div className="hero-slider-bg">
+              <Swiper
+                modules={[Navigation, Pagination, Autoplay]}
+                autoplay={{ delay: 4000 }}
+                loop={true}
+                pagination={{ clickable: true }}
+                navigation={true}
+                className="hero-swiper"
+              >
+                <SwiperSlide>
+                  <div
+                    className="slide-bg"
+                  // style={{ backgroundImage: "url('/images/image-21173-8.webp')" }}
+                  >
+                    <img
+                      src="/images/image-21173-8.webp"
+                      alt="Slide 1"
+                      className="slide-image"
+                    />
+
+
+                  </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                  <div
+                    className="slide-bg"
+
+                  >
+
+                    <img
+                      src="/images/image-21173-11.webp"
+                      alt="Slide 2"
+                      className="slide-image"
+                    />
+                  </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                  <div
+                    className="slide-bg"
+
+                  // style={{ backgroundImage: "url('/images/image-21173-8.webp')" }}
+                  >
+                    <img src="/images/image-21173-8.webp" alt="Slide 3" className="slide-image" />
+                  </div>
+                </SwiperSlide>
+              </Swiper>
             </div>
           </div>
         </div>
