@@ -503,12 +503,19 @@ function PropertyCard({ property, viewMode }) {
                 </div>
                 <h3 className="card-title">{property.title}</h3>
                 <div className="card-details">
-                    <span className="detail-item">
+                      <span className="detail-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                            <polyline points="12 6 12 12 16 14" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                        {property.facing} Facing
+                    </span>
+                    {/* <span className="detail-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
                         </svg>
                         {property.plotSize}
-                    </span>
+                    </span> */}
                     <span className="detail-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                             <rect x="3" y="3" width="18" height="18" stroke="currentColor" strokeWidth="2"/>
@@ -523,13 +530,12 @@ function PropertyCard({ property, viewMode }) {
                         </svg>
                         {property.floors} Floors
                     </span>
-                    <span className="detail-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-                            <polyline points="12 6 12 12 16 14" stroke="currentColor" strokeWidth="2"/>
+                    {/* <span className="detail-item">
+                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
                         </svg>
-                        {property.facing} Facing
-                    </span>
+                        {property.facing} Bad
+                    </span> */}
                 </div>
                 <div className="card-footer">
                     <div className="price-wrapper">

@@ -8,13 +8,16 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import Property from "./pages/Property";
 import ConsultPopup from "./components/ConsultPopup"; // ✅ FIXED
-import Signal from "./pages/Signal"; // ✅ FIXED: Import Signal page
+import Signal from "./pages/Signal"; 
+import Login from "./pages/Login";
 function App() {
   return (
     <Router>
        <ScrollToTop />
+     
       <div className="App">
-        <Routes>
+        <Routes> 
+          <Route path="/login" element={<Login/>}/>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/property-listing" element={<Property />} />

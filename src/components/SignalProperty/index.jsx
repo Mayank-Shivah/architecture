@@ -2,17 +2,17 @@ import React, { useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Thumbs, Zoom } from 'swiper/modules';
 import Explore from '../Explore';
-import AdSection from '../AdSection'; ``
+import AdSection from '../AdSection';
 import './signal-property.scss';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/thumbs';
 import 'swiper/css/zoom';
-import { FaArrowRight } from 'react-icons/fa';
-import { FaArrowLeft } from 'react-icons/fa6';
+import { FaArrowRight, FaThumbsDown, FaThumbsUp } from 'react-icons/fa';
+import { FaArrowLeft, FaHand } from 'react-icons/fa6';
 
-export default function PropertyDetail() {
+export default function SignalProperty() {
     const [activeTab, setActiveTab] = useState('description');
     const [selectedPlan, setSelectedPlan] = useState('cad');
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
@@ -49,7 +49,23 @@ export default function PropertyDetail() {
         'House Plan For 22x50 Plot', '5500 Sqft House Design', '5 Storey House Plan',
         '5500 Sqft House Plan With Vastu Compliance', '5 Storey Residential Design'
     ];
+    
+    const reviews = [
+        { rating: 5, name: "Rajesh Kumar", date: "January 15, 2026", text: "Excellent design! The CAD files were very detailed and my contractor had no issues understanding the plans. Highly recommended for anyone building a multi-floor property." },
+        { rating: 4, name: "Priya Sharma", date: "December 28, 2025", text: "Good design with modern aesthetics. The premium plan was worth it for the structural drawings. Only suggestion would be to add more balcony space options." },
+        { rating: 5, name: "Amit Patel", date: "December 10, 2025", text: "Modification support was excellent. Very professional team." },
+        { rating: 3, name: "Neha Verma", date: "November 25, 2025", text: "Overall good, but delivery took slightly longer than expected." },
+    ];
+    
+    const totalReviews = reviews.length;
 
+    const averageRating =
+        reviews.reduce((acc, item) => acc + item.rating, 0) / totalReviews;
+
+    const ratingCount = [5, 4, 3, 2, 1].map(star => ({
+        star,
+        count: reviews.filter(r => r.rating === star).length
+    }));
     const relatedProjects = [
         { id: 1, image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80', dimension: '20 X 45 Ft', area: '900 Sqft', type: 'House', direction: 'West' },
         { id: 2, image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80', dimension: '20 X 45 Ft', area: '900 Sqft', type: 'House', direction: 'West' },
@@ -68,10 +84,11 @@ export default function PropertyDetail() {
         setPopupOpen(false);
         document.body.style.overflow = '';
     };
-const [openFAQ, setOpenFAQ] = useState(0);
+    const [openFAQ, setOpenFAQ] = useState(0);
     return (
         <div className="property-detail">
             {/* ===== POPUP SLIDER ===== */}
+
             {popupOpen && (
                 <div className="popup-overlay" onClick={closePopup}>
                     <div className="popup-inner" onClick={e => e.stopPropagation()}>
@@ -313,127 +330,167 @@ const [openFAQ, setOpenFAQ] = useState(0);
                         )}
 
                         {activeTab === 'floor' && (
-  <div className="description-content">
-    <div className="specifications">
-      <h3>Floor Description</h3>
-      <div className="specs-grid">
-        {[
-          { icon: '/images/bed.png', label: '1 BHK', value: '-' },
-          { icon: '/images/bed.png', label: '2 BHK', value: '5' },
-          { icon: '/images/lift.png', label: 'Lift', value: '1' },
-          { icon: '/images/wash.png', label: 'Wash Area', value: '5' },
-          { icon: '/images/sitout.png', label: 'Sit-out', value: '3' },
-        ].map((item, index) => (
-          <div key={index} className="spec-card">
-            <span className="spec-icon">
-              <img src={item.icon} alt={item.label} />
-            </span>
-            <div>
-              <div className="spec-label">{item.label}</div>
-              <div className="spec-value">{item.value}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-)}
+                            <div className="description-content">
+                                <div className="specifications">
+                                    <h3>Floor Description</h3>
+                                    <div className="specs-grid">
+                                        {[
+                                            { icon: '/images/bedroom.png', label: '1 BHK', value: '-' },
+                                            { icon: '/images/bedroom.png', label: '2 BHK', value: '5' },
+                                            { icon: '/images/lift.png', label: 'Lift', value: '1' },
+                                            { icon: '/images/wash.png', label: 'Wash Area', value: '5' },
+                                            { icon: '/images/couch.png', label: 'Sit-out', value: '3' },
+                                        ].map((item, index) => (
+                                            <div key={index} className="spec-card">
+                                                <span className="spec-icon">
+                                                    <img src={item.icon} alt={item.label} />
+                                                </span>
+                                                <div>
+                                                    <div className="spec-label">{item.label}</div>
+                                                    <div className="spec-value">{item.value}</div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
 
 
-{activeTab === 'faqs' && (
-  <div className="description-content">
-    <div className="specifications">
-      <h3>Frequently Asked Questions</h3>
+                        {activeTab === 'faqs' && (
+                            <div className="description-content">
+                                <div className="specifications">
+                                    <h3>Frequently Asked Questions</h3>
 
-      {[
-        {
-          q: "Do you provide face to face consultancy / meeting?",
-          a: "Yes, we provide both online and offline consultation services. You can schedule a meeting with our architects at our office or opt for a video call consultation."
-        },
-        {
-          q: "Do you provide site supervision?",
-          a: "Yes, site supervision services are available as per selected plan."
-        },
-        {
-          q: "How and when would you provide site supervision?",
-          a: "Our team schedules visits based on construction milestones."
-        },
-        {
-          q: "Why choose us?",
-          a: "We provide architect-designed, vastu-compliant, and optimized space planning solutions."
-        },
-        {
-          q: "How can you trust an online portal for architectural services?",
-          a: "We have thousands of satisfied customers and verified client reviews."
-        }
-      ].map((faq, index) => (
-        <div
-          key={index}
-          className="spec-card"
-          style={{ cursor: 'pointer', marginBottom: '10px' }}
-          onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
-        >
-          <div>
-            <div className="spec-value">{faq.q}</div>
-            {openFAQ === index && (
-              <div className="spec-label" style={{ marginTop: '10px' }}>
-                {faq.a}
-              </div>
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-)}
+                                    {[
+                                        {
+                                            q: "Do you provide face to face consultancy / meeting?",
+                                            a: "Yes, we provide both online and offline consultation services. You can schedule a meeting with our architects at our office or opt for a video call consultation."
+                                        },
+                                        {
+                                            q: "Do you provide site supervision?",
+                                            a: "Yes, site supervision services are available as per selected plan."
+                                        },
+                                        {
+                                            q: "How and when would you provide site supervision?",
+                                            a: "Our team schedules visits based on construction milestones."
+                                        },
+                                        {
+                                            q: "Why choose us?",
+                                            a: "We provide architect-designed, vastu-compliant, and optimized space planning solutions."
+                                        },
+                                        {
+                                            q: "How can you trust an online portal for architectural services?",
+                                            a: "We have thousands of satisfied customers and verified client reviews."
+                                        }
+                                    ].map((faq, index) => (
+                                        <div
+                                            key={index}
+                                            className="spec-card mx-3 d-block"
+                                            style={{ cursor: 'pointer', marginBottom: '10px' }}
+                                            onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
+                                        >
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                                <div className="spec-value">{faq.q}</div>
+                                                <svg 
+                                                    width="20" 
+                                                    height="20" 
+                                                    viewBox="0 0 24 24" 
+                                                    fill="none"
+                                                    style={{
+                                                        transition: 'transform 0.3s ease',
+                                                        transform: openFAQ === index ? 'rotate(180deg)' : 'rotate(0deg)',
+                                                        flexShrink: 0,
+                                                        marginLeft: '12px'
+                                                    }}
+                                                >
+                                                    <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </div>
+                                            {openFAQ === index && (
+                                                <div className="spec-label" style={{ marginTop: '10px' }}>
+                                                    {faq.a}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
 
-{activeTab === 'reviews' && (
-  <div className="description-content d-none">
+                        {activeTab === 'reviews' && (
+                            <div className="description-content">
 
-    {/* Rating Summary */}
-    <div className="specifications">
-      <h3>Customer Reviews</h3>
+                                {/* Rating Summary */}
+                                <div className="specifications">
+                                    <h3>Customer Reviews</h3>
 
-      <div style={{ marginBottom: '30px' }}>
-        <div className="price-main">4.8</div>
-        <div className="stars">
-          {[...Array(5)].map((_, i) => (
-            <span key={i} className="star filled">★</span>
-          ))}
-        </div>
-        <div className="review-count">Based on 47 reviews</div>
-      </div>
+                                    {/* Rating Summary */}
+                                    <div className="review-summary mx-4">
 
-      {/* Review List */}
-      {[
-        {
-          name: "Rajesh Kumar",
-          date: "January 15, 2026",
-          text: "Excellent design! The CAD files were very detailed and my contractor had no issues understanding the plans."
-        },
-        {
-          name: "Priya Sharma",
-          date: "December 28, 2025",
-          text: "Good design with modern aesthetics. Worth the price."
-        },
-        {
-          name: "Amit Patel",
-          date: "December 10, 2025",
-          text: "Modification support was excellent. Very professional team."
-        }
-      ].map((review, index) => (
-        <div key={index} style={{ marginBottom: '30px' }}>
-          <strong>{review.name}</strong>
-          <div className="spec-label">{review.date}</div>
-          <p className="property-description">{review.text}</p>
-        </div>
-      ))}
+                                        <div className="left">
+                                            <div className="avg">{averageRating.toFixed(1)}</div>
 
-    </div>
-  </div>
-)}
+                                            <div className="stars">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <span key={i} className={i < Math.round(averageRating) ? "filled" : ""}>★</span>
+                                                ))}
+                                            </div>
+
+                                            <p>Based on {totalReviews} reviews</p>
+                                        </div>
+
+                                        <div className="right mx-4">
+                                            {ratingCount.map((item, i) => (
+                                                <div key={i} className="bar-row">
+                                                    <span>{item.star} star</span>
+
+                                                    <div className="bar">
+                                                        <div
+                                                            className="fill"
+                                                            style={{
+                                                                width: `${(item.count / totalReviews) * 100}%`
+                                                            }}
+                                                        />
+                                                    </div>
+
+                                                    <span>{item.count}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                    </div>
+
+                                    {/* Review List */}
+                                    <div className="review-list mx-4">
+                                        {reviews.map((review, index) => (
+                                            <div key={index} className="review-card">
+                                                <strong>{review.name}</strong>
+                                           
+
+                                                <div className="stars small">
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <span key={i} className={i < review.rating ? "filled" : ""}>★</span>
+                                                    ))}     <div className="date">{review.date}</div>
+                                                </div>
+
+                                                <p>{review.text}</p>
+                                                <div className='help-sec'>
+                                                    <p> <FaThumbsUp/> 
+                                                           Helpfil  <span>
+                                                            (38) </span> </p>
+                                                    </div>
+                                        
+                                            </div>
+                                        ))}
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </div>
                 <Explore />

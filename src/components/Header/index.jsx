@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { FaHome, FaShoppingCart, FaBars, FaTimes } from "react-icons/fa";
+import { FaHome, FaShoppingCart, FaBars, FaTimes, FaUser } from "react-icons/fa";
 import "./style.scss";
 
 export default function Header() {
@@ -41,7 +41,7 @@ export default function Header() {
       <header>
         <div className="container">
           <div className="row align-items-center justify-content-between">
-            
+
             {/* Logo */}
             <div className="col-lg-4 col-4">
               <Link to="/" className="logo">
@@ -61,7 +61,7 @@ export default function Header() {
                 </Link>
 
                 <NavLink to="/" end onClick={closeMenu}>
-                 Floor Plans
+                  Floor Plans
                 </NavLink>
 
                 <NavLink to="/signal-property" onClick={closeMenu}>
@@ -71,13 +71,15 @@ export default function Header() {
                 <NavLink to="/about" onClick={closeMenu}>
                   About Us
                 </NavLink>
-  <NavLink to="/property-listing" onClick={closeMenu}>
-                 Property Listing
+                <NavLink to="/property-listing" onClick={closeMenu}>
+                  Property Listing
                 </NavLink>
                 <NavLink to="/contact" onClick={closeMenu}>
                   Contact
                 </NavLink>
-
+                {/* <NavLink to="/login" onClick={closeMenu}>
+                  Login
+                </NavLink> */}
                 <div className="social-icons header-social-icons">
                   <a href="#facebook">
                     <img src="./images/facebook-icon.png" alt="Facebook" />
@@ -93,6 +95,8 @@ export default function Header() {
 
               {/* Right Section */}
               <div className="right-section">
+
+
                 <FaShoppingCart className="cart-icon" />
 
                 {/* Toggle Icon Switch */}
