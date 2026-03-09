@@ -77,9 +77,12 @@ export default function Header() {
                 <NavLink to="/contact" onClick={closeMenu}>
                   Contact
                 </NavLink>
-                {/* <NavLink to="/login" onClick={closeMenu}>
+                 <NavLink to="/my-account" onClick={closeMenu}>
+                 My Account
+                </NavLink>
+                <NavLink to="/login" onClick={closeMenu}>
                   Login
-                </NavLink> */}
+                </NavLink>
                 <div className="social-icons header-social-icons">
                   <a href="#facebook">
                     <img src="./images/facebook-icon.png" alt="Facebook" />

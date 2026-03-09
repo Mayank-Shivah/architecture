@@ -1,0 +1,39 @@
+.tabs-wrapper {
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 40px;
+}
+
+.tabs {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.tab {
+    padding: 16px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: #6b6b6b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+
+    &:hover {
+        color: var(--btn-bg);
+    }
+
+    &.active {
+        color: var(--btn-bg);
+        border-bottom-color: var(--btn-bg);
+    }
+}

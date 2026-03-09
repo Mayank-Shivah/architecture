@@ -1,0 +1,74 @@
+.sidebar {
+    flex: 0 0 300px;
+    position: sticky;
+    top: 100px;
+}
+
+.filter-group {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 15px;
+    color: #5a5a5a;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+
+    input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+
+        &:checked ~ .checkmark {
+               background: linear-gradient(135deg, var(--btn-bg), var(--btn-secondary-bg));
+            border-color: var(--btn-bg);
+
+            &::after {
+                display: block;
+            }
+        }
+    }
+
+    .checkmark {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #d0d0d0;
+        border-radius: 4px;
+        flex-shrink: 0;
+        position: relative;
+        transition: all 0.2s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            display: none;
+            left: 5px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+    }
+
+    &:hover .checkmark {
+        border-color:#d0d0d0; ;
+    }
+}

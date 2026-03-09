@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Loginmodal.scss';
 
 export default function LoginModal({ isOpen = true, onClose = () => {} }) {
+    const navigate = useNavigate();
     const [step, setStep] = useState('phone'); // 'phone' | 'otp'
     const [phone, setPhone] = useState('');
     const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -39,6 +41,7 @@ export default function LoginModal({ isOpen = true, onClose = () => {} }) {
         setTimeout(() => {
             setLoading(false);
             onClose?.();
+            navigate('/my-account');
         }, 1000);
     };
 

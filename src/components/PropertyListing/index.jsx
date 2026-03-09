@@ -1,5 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import './property-listing.scss';
+import PropertyTabs from '../PropertyTabs';
+import PropertyFilters from '../PropertyFilters';
+import PropertyList from '../PropertyList';
+import useSaved from '../../hooks/useSaved';
+import properties from '../../data/properties';
 
 export default function PropertyListing() {
     const [activeTab, setActiveTab] = useState('All');
@@ -8,6 +13,7 @@ export default function PropertyListing() {
     const [sortOpen, setSortOpen] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 6;
+    const { savedIds, toggle: toggleSave } = useSaved();
 
     // Filters state
     const [filters, setFilters] = useState({
@@ -221,10 +227,12 @@ export default function PropertyListing() {
 
     // Filtered and sorted properties
     const filteredProperties = useMemo(() => {
-        let filtered = allProperties;
+        let filtered = properties;
 
         // Filter by tab
-        if (activeTab !== 'All') {
+        if (activeTab === 'Saved') {
+            filtered = filtered.filter(p => savedIds.includes(p.id));
+        } else if (activeTab !== 'All') {
             filtered = filtered.filter(p => p.type === activeTab);
         }
 
@@ -271,7 +279,7 @@ export default function PropertyListing() {
         }
 
         return filtered;
-    }, [filters, activeTab, sortBy]);
+    }, [filters, activeTab, sortBy, savedIds, allProperties]);
 
     // Pagination
     const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
@@ -280,7 +288,7 @@ export default function PropertyListing() {
         currentPage * itemsPerPage
     );
 
-    const tabs = ['All', 'Residential', 'Commercial', 'Farmhouse', 'Institutional'];
+    const tabs = ['Saved', 'All', 'Residential', 'Commercial', 'Farmhouse', 'Institutional'];
 
     const sortOptions = [
         { value: 'newest', label: 'Newest First' },
@@ -294,89 +302,29 @@ export default function PropertyListing() {
     return (
         <section className="property-listing">
             <div className="container">
-                {/* Tabs */}
-                <div className="tabs-wrapper">
-                    <div className="tabs">
-                        {tabs.map(tab => (
-                            <button
-                                key={tab}
-                                className={`tab ${activeTab === tab ? 'active' : ''}`}
-                                onClick={() => { setActiveTab(tab); setCurrentPage(1); }}
-                            >
-                                {tab}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+                <PropertyTabs
+                    tabs={tabs}
+                    activeTab={activeTab}
+                    savedCount={savedIds.length}
+                    onTabChange={tab => { setActiveTab(tab); setCurrentPage(1); }}
+                />
 
                 <div className="content-wrapper">
-                    {/* Sidebar Filters */}
-                    <aside className="sidebar">
-                        {/* Built Up Area */}
-                        <div className="filter-group">
-                            <h3 className="filter-title">Built Up Area</h3>
-                            {['Under 1000 sq.ft', '1000 - 5000 sq.ft', '5000 - 10000 sq.ft', 'Above 10,000 sq.ft'].map(range => (
-                                <label key={range} className="checkbox-label">
-                                    <input
-                                        type="checkbox"
-                                        checked={filters.builtUpArea.includes(range)}
-                                        onChange={() => handleFilterChange('builtUpArea', range)}
-                                    />
-                                    <span className="checkmark"></span>
-                                    {range}
-                                </label>
-                            ))}
-                        </div>
+                    <PropertyFilters filters={filters} onFilterChange={handleFilterChange} />
 
-                        {/* Plot Facing */}
-                        <div className="filter-group">
-                            <h3 className="filter-title">Plot Facing</h3>
-                            {['East', 'West', 'North', 'South'].map(facing => (
-                                <label key={facing} className="checkbox-label">
-                                    <input
-                                        type="checkbox"
-                                        checked={filters.plotFacing.includes(facing)}
-                                        onChange={() => handleFilterChange('plotFacing', facing)}
-                                    />
-                                    <span className="checkmark"></span>
-                                    {facing}
-                                </label>
-                            ))}
-                        </div>
-
-                        {/* Number of Floors */}
-                        <div className="filter-group">
-                            <h3 className="filter-title">Number of Floors</h3>
-                            {['1 Floor', '2 Floors', '3 Floors', '4+ Floors'].map(floor => (
-                                <label key={floor} className="checkbox-label">
-                                    <input
-                                        type="checkbox"
-                                        checked={filters.floors.includes(floor)}
-                                        onChange={() => handleFilterChange('floors', floor)}
-                                    />
-                                    <span className="checkmark"></span>
-                                    {floor}
-                                </label>
-                            ))}
-                        </div>
-                    </aside>
-
-                    {/* Main Content */}
                     <main className="main-content">
-                        {/* Header */}
                         <div className="listing-header">
                             <p className="result-count">Showing {paginatedProperties.length} designs</p>
-                            
                             <div className="header-actions">
-                                {/* Sort Dropdown */}
+                                {/* Sort and view controls remain unchanged */}
                                 <div className="sort-dropdown">
-                                    <button 
+                                    <button
                                         className="sort-button"
                                         onClick={() => setSortOpen(!sortOpen)}
                                     >
                                         Sort by: {sortOptions.find(o => o.value === sortBy)?.label}
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                                            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
                                     </button>
                                     {sortOpen && (
@@ -397,17 +345,16 @@ export default function PropertyListing() {
                                     )}
                                 </div>
 
-                                {/* View Toggle */}
                                 <div className="view-toggle">
                                     <button
                                         className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
                                         onClick={() => setViewMode('grid')}
                                     >
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                            <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2"/>
-                                            <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2"/>
-                                            <rect x="3" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2"/>
-                                            <rect x="14" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2"/>
+                                            <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+                                            <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+                                            <rect x="3" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" />
+                                            <rect x="14" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" />
                                         </svg>
                                     </button>
                                     <button
@@ -415,23 +362,22 @@ export default function PropertyListing() {
                                         onClick={() => setViewMode('list')}
                                     >
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                            <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" strokeWidth="2"/>
-                                            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="2"/>
-                                            <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" strokeWidth="2"/>
+                                            <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" strokeWidth="2" />
+                                            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="2" />
+                                            <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" strokeWidth="2" />
                                         </svg>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Property Grid/List */}
-                        <div className={`properties-container ${viewMode}`}>
-                            {paginatedProperties.map(property => (
-                                <PropertyCard key={property.id} property={property} viewMode={viewMode} />
-                            ))}
-                        </div>
+                        <PropertyList
+                            properties={paginatedProperties}
+                            viewMode={viewMode}
+                            savedIds={savedIds}
+                            onToggleSave={toggleSave}
+                        />
 
-                        {/* Pagination */}
                         {totalPages > 1 && (
                             <div className="pagination">
                                 <button
@@ -441,7 +387,7 @@ export default function PropertyListing() {
                                 >
                                     Previous
                                 </button>
-                                
+
                                 {[...Array(totalPages)].map((_, i) => (
                                     <button
                                         key={i}
@@ -451,7 +397,7 @@ export default function PropertyListing() {
                                         {i + 1}
                                     </button>
                                 ))}
-                                
+
                                 <button
                                     className="page-btn"
                                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
@@ -468,82 +414,3 @@ export default function PropertyListing() {
     );
 }
 
-// Property Card Component
-function PropertyCard({ property, viewMode }) {
-    return (
-        <div className="property-card">
-            <div className="card-image">
-                <img src={property.image} alt={property.title} />
-                {property.badge && (
-                    <span className={`badge ${property.badgeColor}`}>{property.badge}</span>
-                )}
-                <div className="card-actions">
-                    <button className="action-btn wishlist">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                    </button>
-                    <button className="action-btn view">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" strokeWidth="2"/>
-                            <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <div className="card-content">
-                <div className="card-header">
-                    <div className="rating">
-                        <span className="star">★</span>
-                        <span className="review-count">({property.reviews} reviews)</span>
-                    </div>
-                    {property.discount && (
-                        <span className="discount-badge">{property.discount}</span>
-                    )}
-                </div>
-                <h3 className="card-title">{property.title}</h3>
-                <div className="card-details">
-                      <span className="detail-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-                            <polyline points="12 6 12 12 16 14" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        {property.facing} Facing
-                    </span>
-                    {/* <span className="detail-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        {property.plotSize}
-                    </span> */}
-                    <span className="detail-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <rect x="3" y="3" width="18" height="18" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        {property.area}
-                    </span>
-                </div>
-                <div className="card-details">
-                    <span className="detail-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        {property.floors} Floors
-                    </span>
-                    {/* <span className="detail-item">
-                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        {property.facing} Bad
-                    </span> */}
-                </div>
-                <div className="card-footer">
-                    <div className="price-wrapper">
-                        <span className="price">₹{property.price.toLocaleString()}</span>
-                        <span className="original-price">₹{property.originalPrice.toLocaleString()}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
