@@ -13,7 +13,7 @@ export default function useSaved(initial = []) {
     useEffect(() => {
         try {
             localStorage.setItem('savedIds', JSON.stringify(savedIds));
-        } catch (_) {
+        } catch {
             // Silently fail if localStorage is unavailable
         }
     }, [savedIds]);

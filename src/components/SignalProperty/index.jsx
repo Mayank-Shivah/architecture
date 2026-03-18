@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Thumbs, Zoom } from 'swiper/modules';
 import Explore from '../Explore';
@@ -18,9 +18,12 @@ export default function SignalProperty() {
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
     const [popupOpen, setPopupOpen] = useState(false);
     const [popupIndex, setPopupIndex] = useState(0);
-    const [isZoomed, setIsZoomed] = useState(false);
-    const popupSwiperRef = useRef(null);
     const relatedSwiperRef = useRef(null);
+
+    useEffect(() => {
+        document.body.style.overflow = popupOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [popupOpen]);
 
     const images = [
         'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80',
@@ -77,12 +80,10 @@ export default function SignalProperty() {
     const openPopup = (index) => {
         setPopupIndex(index);
         setPopupOpen(true);
-        document.body.style.overflow = 'hidden';
     };
 
     const closePopup = () => {
         setPopupOpen(false);
-        document.body.style.overflow = '';
     };
     const [openFAQ, setOpenFAQ] = useState(0);
     return (
